@@ -18,9 +18,6 @@ A colourful, mobile-friendly multiplayer party game. Players take turns suggesti
 - Responsive desktop, tablet and phone layouts.
 - Optional Smart Screen mode: requests landscape orientation where supported; otherwise shows a rotate-phone prompt.
 
-## Run locally
-Open `index.html` in a modern browser. No build step, server, database, API key or dependency is required.
-
 ## Deploy to Netlify
 Import this GitHub repository into Netlify. Use:
 - Build command: leave blank
