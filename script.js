@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);let players=[],values=[],tiles=[],found=
 const palettes=[['#ff477e','#ff795e'],['#744bff','#b64dff'],['#00b9d8','#2678ff'],['#ff9e27','#ffce42'],['#00a985','#67dc77'],['#ed4db8','#ff6b9d'],['#4b63e8','#40b8ff'],['#d54c38','#ff9e4c'],['#8c4de8','#e45bce'],['#5baf31','#b7e84a']],shapes=['18%','35%','50%','12% 40%','40% 12%','28% 50% 18% 42%','50% 18% 42% 12%','8% 32% 8% 32%'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function isPhone(){return matchMedia('(pointer:coarse)').matches||isPhone()}
+function isPhone(){return matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches}
 function stop(){clearInterval(timer);clearTimeout(hideTimer);timer=null;hideTimer=null;running=false}
 function playTone(freq=660,duration=.12,type='sine'){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
 function sound(kind){if(kind==='win'){playTone(660,.12);setTimeout(()=>playTone(880,.16),110)}else if(kind==='miss')playTone(190,.13,'triangle');else if(kind==='timeout')playTone(260,.28,'sawtooth');else playTone(520,.08)}
